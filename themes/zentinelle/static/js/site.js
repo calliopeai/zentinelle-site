@@ -579,20 +579,106 @@
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       if (submitting) return;
+      var nameEl = form.querySelector('input[type="text"]');
+      var emailEl = form.querySelector('input[type="email"]');
+      var msgEl = form.querySelector("textarea");
+      var origLabel = sendBtn.innerHTML;
       submitting = true;
       sendBtn.disabled = true;
       sendBtn.innerHTML =
         '<svg class="animate-spin" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5">' +
         '<path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>' +
         "Sending\u2026";
-      setTimeout(function () {
-        submitting = false;
-        sent = true;
-        form.style.display = "none";
-        sentDiv.style.display = "flex";
-        setTimeout(dismiss, 2200);
-      }, 900);
+      fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: nameEl ? nameEl.value : "",
+          email: emailEl ? emailEl.value : "",
+          message: msgEl ? msgEl.value : "",
+          source: "modal",
+        }),
+      })
+        .then(function (res) {
+          return res.json().then(function (data) {
+            return { ok: res.ok && data && data.ok, data: data };
+          });
+        })
+        .then(function (result) {
+          submitting = false;
+          if (result.ok) {
+            sent = true;
+            form.style.display = "none";
+            sentDiv.style.display = "flex";
+            setTimeout(dismiss, 2200);
+          } else {
+            sendBtn.disabled = false;
+            sendBtn.innerHTML = origLabel;
+            alert((result.data && result.data.error) || "Unable to send message. Please email hello@calliope.ai.");
+          }
+        })
+        .catch(function () {
+          submitting = false;
+          sendBtn.disabled = false;
+          sendBtn.innerHTML = origLabel;
+          alert("Network error sending message. Please email hello@calliope.ai.");
+        });
     });
+
+    /* Wire footer contact form to /api/contact */
+    var footerForm = document.getElementById("footer-contact-form");
+    if (footerForm) {
+      footerForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var btn = footerForm.querySelector('button[type="submit"]');
+        var statusEl = document.getElementById("footer-contact-status");
+        var origText = btn ? btn.textContent : "Send message";
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = "Sending\u2026";
+        }
+        fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: (document.getElementById("footer-name") || {}).value || "",
+            email: (document.getElementById("footer-email") || {}).value || "",
+            message: (document.getElementById("footer-message") || {}).value || "",
+            source: "footer",
+          }),
+        })
+          .then(function (res) {
+            return res.json().then(function (data) {
+              return { ok: res.ok && data && data.ok, data: data };
+            });
+          })
+          .then(function (result) {
+            if (btn) {
+              btn.disabled = false;
+              btn.textContent = origText;
+            }
+            if (statusEl) {
+              statusEl.style.display = "block";
+              if (result.ok) {
+                statusEl.textContent = "Message sent. We'll be in touch soon.";
+                footerForm.reset();
+              } else {
+                statusEl.textContent = (result.data && result.data.error) || "Unable to send. Email hello@calliope.ai.";
+              }
+            }
+          })
+          .catch(function () {
+            if (btn) {
+              btn.disabled = false;
+              btn.textContent = origText;
+            }
+            if (statusEl) {
+              statusEl.style.display = "block";
+              statusEl.textContent = "Network error. Please email hello@calliope.ai.";
+            }
+          });
+      });
+    }
 
     /* auto-show after 10 seconds */
     setTimeout(showModal, 10000);
@@ -612,7 +698,7 @@
       { label: "Content Scanning", href: "/content-scanning", sectionId: null,            page: "/content-scanning" },
       { label: "Compliance",       href: "/compliance",       sectionId: null,            page: "/compliance"       },
       { label: "Quick Start",      href: "/#quick-start",     sectionId: "quick-start",   page: null                },
-      { label: "Docs",             href: "https://zentinelle.dev/wiki/sdk/", sectionId: null, page: null            },
+      { label: "Docs",             href: "https://zentinelle.dev/",           sectionId: null, page: null            },
     ];
 
     var imgDot = "/bb66de66bee7ad3628b9dc976894505fce847328.svg";
