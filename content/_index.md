@@ -1,6 +1,6 @@
 ---
-title: Zentinelle AI | Agent policy and observability
-description: Evaluate policy and record activity for connected AI agents. Coverage depends on supported integrations and configured enforcement points.
+title: Zentinelle AI | AI Agent GRC, Observability & FinOps
+description: MIT-licensed runtime governance, OpenTelemetry observability, and FinOps budget controls for AI agents.
 strings:
   shared:
     primary_cta_label: Get started on GitHub
@@ -8,7 +8,7 @@ strings:
     docs_cta_label: Read the Docs
     docs_cta_href: https://zentinelle.dev/
     sdk_cta_label: SDK
-    sdk_cta_href: '#'
+    sdk_cta_href: https://github.com/calliopeai/zentinelle-sdk
     contact_cta_label: Contact us
     contact_cta_href: '#contact'
   hero:
@@ -65,28 +65,28 @@ strings:
     multiagent_support: Multi-agent Support
     track_claude_code_codex_gemini_cli_and_custom: Connect supported agent runtimes and custom integrations. Verify event coverage and enforcement for each runtime.
   alpha_status:
-    alpha: Alpha.
-    honest_about_it: Validate your integration.
+    alpha: MIT Open Core.
+    honest_about_it: Built for production agents.
     live: LIVE
     openai_codex: OpenAI Codex
-    zentinelle_is_early_were_shipping_fast_we_wan: Zentinelle is early. We're shipping fast, we want contributors, and we're looking for teams who want to help shape what AI agent governance looks like.
-    working_now: Working now
+    zentinelle_is_early_were_shipping_fast_we_wan: Self-hosted, MIT-licensed GRC, Observability, and FinOps for AI agents. Deploy as a Go LLM gateway sidecar or connect via our 5-language SDK and 16 framework plugins.
+    working_now: Available now
     claude_code_integration_hooks: Claude Code integration (hooks)
-    coming_soon: Coming soon.
+    coming_soon: Roadmap.
   roadmap:
-    roadmap_label: Roadmap
-    coming_soon: Coming soon.
+    roadmap_label: Ecosystem
+    coming_soon: Shipped & expanding.
     built_in_the_open: Built in the open.
-    soon: Soon
+    soon: Live
     langchain: LangChain
     llamaindex: LlamaIndex
     crewai: CrewAI
     vercel_ai_sdk: Vercel AI SDK
     n8n: n8n
     microsoft_agent_framework: Microsoft Agent Framework
-    everything_on_this_list_is_being_built_in_pub: Everything on this list is being built in public. Star the repo, open issues, and help us prioritise what matters most to your team.
+    everything_on_this_list_is_being_built_in_pub: All 5 core SDKs (Python, TypeScript, Go, Java, C#) and 16 framework plugins are open source in zentinelle-sdk. Star the repo and follow our H0–H4 roadmap on GitHub.
     roadmap_cta_label: View roadmap on GitHub
-    coming_soon_2: Coming soon
+    coming_soon_2: Live in zentinelle-sdk
     langchain_callback_handlers: LangChain callback handlers
   quick_start:
     quick_start_label: Quick Start

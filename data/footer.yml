@@ -1,9 +1,7 @@
 headline:
-  line_1: Early stage.
-  line_2: Shaped by contributors.
-description: "We're building AI agent governance in the open. If you're
-  deploying agents and need observability and policy enforcement — we want to
-  hear from you. "
+  line_1: Open-core GRC,
+  line_2: Observability & FinOps.
+description: "MIT-licensed runtime governance, OpenTelemetry observability, and FinOps cost controls for production AI agents. Built in the open by Calliope Labs."
 menus:
   - heading: Main menu
     links:
@@ -14,7 +12,7 @@ menus:
         url: https://zentinelle.dev/
         external: true
       - label: SDK
-        url: https://zentinelle.dev/
+        url: https://github.com/calliopeai/zentinelle-sdk
         external: true
   - heading: More
     links:
@@ -25,8 +23,8 @@ menus:
         url: https://calliope.ai/blueprint/?brand=zentinelle
         external: true
       - label: Privacy Policy
-        url: "#"
-        external: false
+        url: https://calliope.ai/privacy
+        external: true
   - heading: "Contact us"
     links:
       - label: hello@calliope.ai
@@ -40,8 +38,8 @@ contact_form:
   email_label: Email
   consent_suffix: .
   consent_prefix: "I agree to the "
-  terms_url: "#"
-  privacy_url: "#"
+  terms_url: https://calliope.ai/terms
+  privacy_url: https://calliope.ai/privacy
   consent_middle: "and "
   message_placeholder: Tell us what you're building…
   message_label: Message
